@@ -1,0 +1,74 @@
+:root {
+    --bg-color: #0d0d0d;
+    --main-green: #00ff41;
+    --low: #00ff41;
+    --med: #ffcc00;
+    --high: #ff3333;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--main-green);
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.terminal-container {
+    width: 90%;
+    max-width: 800px;
+    border: 1px solid var(--main-green);
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.2);
+}
+
+.glitch {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 2px solid var(--main-green);
+    display: inline-block;
+}
+
+.input-area form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+input, select, button {
+    background: transparent;
+    border: 1px solid var(--main-green);
+    color: var(--main-green);
+    padding: 10px;
+}
+
+button:hover {
+    background: var(--main-green);
+    color: black;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+}
+
+.priority-high { color: var(--high); }
+.priority-medium { color: var(--med); }
+.priority-low { color: var(--low); }
+
+.done-btn {
+    color: var(--main-green);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.done-btn:hover { text-decoration: underline; }

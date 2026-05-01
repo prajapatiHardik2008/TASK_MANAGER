@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H-24 | Task Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='task.css') }}">
+</head>
+<body>
+    <div class="terminal-container">
+        <header>
+            <h1 class="glitch">TASK_MANAGER.EXE</h1>
+            <p class="status">SYSTEM STATUS: <span class="online">ONLINE</span></p>
+        </header>
+
+        <section class="input-area">
+            <form action="/tasks" method="POST">
+                <input type="text" name="content" placeholder="Enter new mission..." required autofocus>
+                <select name="priority">
+                    <option value="Low">LOW</option>
+                    <option value="Medium">MEDIUM</option>
+                    <option value="High">HIGH</option>
+                </select>
+                <button type="submit" id="add-btn">EXECUTE</button>
+            </form>
+        </section>
+
+        <section class="task-list">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>MISSION</th>
+                        <th>PRIORITY</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody id="task-body">
+                    {% for task in tasks %}
+                    <tr class="priority-{{ task.priority.lower() }}">
+                        <td>#{{ task.id }}</td>
+                        <td>{{ task.content }}</td>
+                        <td>{{ task.priority }}</td>
+                        <td>{{ task.status }}</td>
+                        <td>
+                            {% if task.status == 'Pending' %}
+                            <a href="/tasks/done/{{ task.id }}" class="done-btn">[DONE]</a>
+                            {% else %}
+                            <span class="archived">[ARCHIVED]</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </div>
+    <script src="{{ url_for('static', filename='task.js') }}"></script>
+</body>
+</html>
