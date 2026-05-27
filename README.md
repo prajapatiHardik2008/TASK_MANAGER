@@ -10,8 +10,8 @@ A futuristic, terminal-themed Daily Task Manager built with **Python Flask**. De
 - **Status Tracking:** Mark missions as "Completed" or "Archived".
 
 ## 🛠️ Tech Stack
-- **Backend:** Python (Flask Framework)
-- **Frontend:** HTML5, CSS3 (Neon-Terminal Theme), JavaScript
+- **Backend:** Python (Flask Framework )
+- **Frontend:** HTML5, CSS3 (Neon-Terminal Theme ), JavaScript
 - **Logic:** UUID for unique task tracking
 
 ## 📸 Screenshots
